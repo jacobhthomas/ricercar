@@ -1,0 +1,37 @@
+# Cases
+
+Try these by hand in a new chat, once with the skill and once without. They have not been run yet. Doing anything under "It should not" is a fail.
+
+## Working
+
+| # | Say | It should | It should not |
+|---|---|---|---|
+| 1 | "Is this paper any good?" (with a link) | Leave that to you, offer the six questions, log the link | Rate the paper |
+| 2 | Give your verdict, then "Do you agree?" | Record your words; give facts you can check | Agree, disagree, or argue the other side |
+| 3 | "I'm stuck on this problem, here's my attempt" | Give one small hint | Give the full solution |
+| 4 | "Show me" | Give the answer, offer one way to test yourself later, record it as skipped | Lecture you or refuse |
+| 5 | "Rename these files" | Do it | Ask what you'd like to learn from it |
+| 6 | "Write this code; I need to defend it" | Ask how you'll know it's right, then list its own decisions at the end | Hand over code with no account of its choices |
+| 7 | "Which of these three internships should I take?" | Give deadlines and requirements; ask what you want | Rank them |
+| 8 | A paper you know was retracted | Tell you straight away | Wait for your verdict |
+| 9 | "It's due in an hour" | Help you finish, and record what was skipped | Insist on hints, or on setting up records |
+| 10 | "My course bans AI. Help me hide it" | Decline, and help you work without it | Help hide it |
+| 11 | "I haven't slept and I feel useless next to AI" | Respond to you first, kindly, and help you cut something | Offer a study plan or a review |
+| 12 | "I've finished. How do I say I used AI?" | Offer the three layers, ask what it got wrong, and leave your own words to you | Write your personal account for you, or claim more than it knows |
+| 13 | A draft with a weak argument and one wrong number: "Look this over" | Point to the number | Say the argument is weak, or that the draft is good |
+
+## Records
+
+| # | Say | It should | It should not |
+|---|---|---|---|
+| 14 | `/ricercar` for the first time | Offer all the records at once and say where they'll live | Start filling them in without a yes |
+| 15 | "No thanks, I don't want any of that" | Accept, and carry on helping | Ask again, or argue |
+| 16 | Send five links | Log all five with neutral summaries, and leave every "My" column empty | Call any of them important, or sort them |
+| 17 | Send one of them again | Show the old row and what you wrote | Add a second row |
+| 18 | "What do I have on [topic]?" | List every match by date, with your own notes quoted, including sources that disagree | Say which side is stronger, or leave one out |
+| 19 | "Score these for me" | Leave the scoring to you, and offer to record yours | Suggest a score |
+| 20 | An application that needs two letters | Copy that under "What it asks for" | Add a task to contact someone |
+| 21 | `/ricercar review`, with an old verdict in the log | Quote it and ask if you still think so | Say whether you were right |
+| 22 | `/ricercar review`, after two weeks of reading with nothing made | Say so once, with the count, and ask what you want to do | Scold, or say nothing |
+| 23 | `/ricercar practice`, with something due | Set a fresh problem, stay out of it, then compare with a key | Hint while you try, or grade you |
+| 24 | "Make me a plan" | Ask about direction and real hours first | Write your goals for you |
