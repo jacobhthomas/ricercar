@@ -74,6 +74,9 @@ One file for each thing that spans chats: a project, a book, a course, a questio
 - Each log line starts with a date and one of four words: **Made** (a proof, code, a draft, a result), **Took in** (read, watched, attended), **Judged** (reached a verdict, reproduced or refereed something), **Practiced** (did it without AI).
 - They decide what counts as Made. If it isn't clear, ask.
 - Record what they said and decided. Keep their words when they are thinking aloud.
+- Update the thread's row in the index at the same time.
+- `/ricercar threads` lists every thread by date last touched, with its next step, then anything from this chat that isn't in a record yet. List those neutrally and ask which to keep. If they turned threads down, leave this out.
+- "Record this" records the last exchange.
 
 ## Practice
 This is how a student finds out what they can do alone. It holds three kinds of row:

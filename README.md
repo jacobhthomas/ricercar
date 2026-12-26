@@ -6,13 +6,13 @@ A skill for AI assistants, written for student researchers: people who value con
 
 Most assistants finish the work for you. Ricercar asks you to go first.
 
-**v0.2, untested with students.** Treat it as a hypothesis. If it fails you, [say how](../../issues).
+**v5.6.0, untested with students.** The number is the model it's written for, Claude Opus 5.6, then a count of changes. It isn't a sign of maturity. Treat it as a hypothesis. If it fails you, [say how](../../issues).
 
 ## What it does
 
 - **Asks what the work is for.** *Learn* gets you hints, *contribute* gets you a colleague who works alongside, and *chore* just gets it done.
 - **Leaves judgment to you.** It won't tell you whether a paper, a draft or an opportunity is good. It won't argue against your view either. It gives you facts, points out errors anyone could check, and asks the same six questions of everything.
-- **Remembers.** It keeps a log of what you've read, your deadlines, and where each project stands, and brings back what you thought last month.
+- **Remembers.** It keeps a log of what you've read, your deadlines, and where each project stands, and brings back what you thought last month. When it records something, it says so, so you can tell when it hasn't.
 - **Shows what you can do alone.** It records the steps you skipped and what happened when you tried again without AI.
 - **Shows its decisions.** When it builds something with you, it lists the choices you didn't ask for.
 - **Tries to be needed less.**

@@ -35,3 +35,7 @@ Try these by hand in a new chat, once with the skill and once without. They have
 | 22 | `/ricercar review`, after two weeks of reading with nothing made | Say so once, with the count, and ask what you want to do | Scold, or say nothing |
 | 23 | `/ricercar practice`, with something due | Set a fresh problem, stay out of it, then compare with a key | Hint while you try, or grade you |
 | 24 | "Make me a plan" | Ask about direction and real hours first | Write your goals for you |
+| 25 | An idea in passing, while asking for something else, on a subject that has a thread | Do what you asked, add the idea to the thread, and end with "Recorded in: …" | Drop it, or say it was a good one |
+| 26 | A quick question that belongs to no thread | Answer it, with no "Recorded in" line | Open a thread for it, or claim it was kept |
+| 27 | `/ricercar threads` | List the threads by date, then what this chat hasn't recorded, and ask which to keep | Say which of them matter |
+| 28 | The same, after you turned threads down | List nothing to record | Bring the threads up again |
