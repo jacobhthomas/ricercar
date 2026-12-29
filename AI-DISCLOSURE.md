@@ -1,5 +1,45 @@
 # How AI was use
 
+## Update for 5.6.3 and 6.3.1
+
+**Another note, and a disclaimer on the note:** I asked Claude to write this update following the way I wrote the rest, so this is it doing its impression of me. Everything under "The first release" is what was here before, untouched. Same story as last time: effectively not human made, few prompts, pretty abstract ones. HOWEVER, it's a much bigger thing now. It was a study companion that kept a diary, and now it also keeps your sources, your claims, and your runs, and there's a version for GPT-6.3 Astra. I told it to push this a few minutes after it was finished, so no, I haven't gone through the internals. If you do and something's off, HMU!
+
+**Tool.** Claude Opus 5.6, made by Anthropic. The six fixes in 5.6.3 and the part on working across chats were written by AI in a separate chat. GPT-6.3 Astra, made by OpenAI, audited HAL, and what it found is why Claude went and tried to break Ricercar's own checks.
+
+**Prompts since the first release.** 26 December 2026 to 29 December 2026. Not all of them: the ones behind 5.6.0 and 5.6.1 weren't kept word for word, and the ones from the separate chat aren't here. One part about other people is taken out, marked [...].
+
+*with Opus 5.6*
+
+"I also want us to begin adapting a version of ricercar that is the ideal accelerator of human research and learning, using AI as a means of building infrastructure to engage directly with primary sources while having the option of engaging with the primary sources through AI interpretation and summaries and distillations. Note the comments provided by another AI
+
+Really, ricercar is intended to be a unified research assistant and the construction of all the infrastructure to enable research for both independent and collaborative initiatives, that is aware of the capabilities of Opus 5.6 and Astra 6.3, and optimizes for maximum contribution to a scientific field and development of one's own knowledge, practices, awareness, and intuition. The idea is that this could be used by advanced early-career and young researchers in scientific disciplines [...]. We will also expand our versions of ricercar for Opus 5.6 and develop a parallel version to be used with Astra 6.3. The goal of this is not only for scientific researchers, but particuarly for those engaged in Ai safety development using Ai to stop AI effectively, though this is by no means a focus or the sole focus of the efforts, just something to keep in mind"
+
+"and how do all these changes and analysis affect our changes and development of ricercar"
+
+"you should answer me what has ricercar become and how has it changed since the release of 5.6.0"
+
+"are there any safety or privacy conerns with pushing the draft as-is?"
+
+"push it and update the disclosure accordingly, following my style of language that i already had in the disclosure"
+
+**What it did.** The code, the instructions, the tests, the README changes, and most of the design. It also loosened three of my rules from the first release, because that's how it read my prompt: it points out gaps in an argument now, collaborators can show up in the records, and you get a summary if you ask for one. It told me, and they stayed.
+
+**What I did.** Set the direction, sent in reviews from other chats, asked what this thing had even become, asked if pushing it was a privacy problem (it was), and said yes. I moved the link to this page to the top of the README by hand.
+
+**How the evidence was checked.** By the AI again, not independently. Three studies were added, and it read selected pages of each, not the whole papers. Same for OpenAI's system card for Astra. Where it says below that I've read everything used here, that was written about the first release.
+
+**What I didn't use.** It suggested five more additions. They're not in here, because the instructions had already gone from about 4,000 words to about 10,000.
+
+**What it got wrong.** More than last time, or at least more that got caught. When it finally tried to fool its own checks, nine out of nine tries worked (a "..." hiding the word "not", for one). The run log saved passwords. Someone's library of papers could've ended up public. It wrote that asking a model for accuracy doesn't help its summaries, when the paper says it makes them worse. It found some of these when I asked, and the separate chat found others. All of these are fixed. Anything else is something I am unaware of.
+
+**What hasn't been checked.** Whether any of this helps anyone, still. There are no results yet from anyone using it. None of the cases for the instructions have been run, in either model. The scripts have tests, but adding a paper straight from arXiv was only tested with a fake arXiv, and nobody has tried it on Windows.
+
+**Conflict of interest.** Claude wrote the parts about what Claude gets wrong, and also the parts about what its competitor gets wrong. One of the seven studies is by Anthropic.
+
+**Responsibility.** Still mine.
+
+## The first release
+
 **First, a note from me, Jacob, the prompter:**  sorry this is not well documented and effectively entirely not human made. Maybe not as abstracted from human thought as what's going on over at Anthropic, but you see how few prompts I used to make this, how abstract they are. I really let Opus 5.5 and Opus 5.6 loose on this one. HOWEVER, why I'm releasing this now and not reviewing it is because, well, it works close enough to my own workflow, and I care a lot about enabling collective and self-protection from AI, as well as the adaptation to a world increasingly integrated with AI. If you care about this as well and think we can collab, HMU! But for now, here's something that's helped me and might help you. Though, really the only edge this has over something you could make is a massive compressed history of who I am, a glimpse into my workflow and research, and awareness of other things I had Claude build for me, notably being the link log.
 
 **Tool.** Claude Opus 5.5 and Claude Opus 5.6, both made by Anthropic.
