@@ -9,7 +9,7 @@
 
 Instruction files grow because nobody remembers why a rule is there. A change that removes something is as welcome as one that adds.
 
-**Change `source/` or `editions/`,** not the built folders. Then run `python3 build.py` and `python3 tests/test_scripts.py`.
+**Change `source/` or `editions/`,** not the built folders. Then run `python3 build.py` and the three `tests/test_*.py`.
 
 **If you used AI** to write an issue or a change, say so in a line.
 

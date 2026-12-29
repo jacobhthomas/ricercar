@@ -10,8 +10,8 @@ There are two editions, built from one source. They keep the same records, so yo
 
 | Edition | For | Folder |
 |---|---|---|
-| **5.6.2** | Claude Opus 5.6 | [`ricercar`](ricercar) |
-| **6.3.0** | GPT-6.3 Astra, in Codex | [`astra/ricercar`](astra/ricercar) |
+| **5.6.3** | Claude Opus 5.6 | [`ricercar`](ricercar) |
+| **6.3.1** | GPT-6.3 Astra, in Codex | [`astra/ricercar`](astra/ricercar) |
 
 The number is the model, then a count of changes. It isn't a sign of maturity. **There are no results yet from anyone using it.** The scripts have tests; the instructions haven't been run against [the cases](tests/cases.md). Treat it as a hypothesis. If it fails you, [say how](../../issues).
 
@@ -23,6 +23,7 @@ The number is the model, then a count of changes. It isn't a sign of maturity. *
 - **Points out gaps, and leaves the verdict to you.** It names a step that doesn't follow, a missing case or a missing control. It won't tell you whether a paper, a draft or an idea is good, important or new, or argue against your view.
 - **Remembers.** It keeps a log of what you've read, your deadlines, and where each project stands, and brings back what you thought last month. When it records something, it says so, so you can tell when it hasn't.
 - **Shows what you can do alone.** It records the steps you skipped and what happened when you tried again without AI.
+- **Carries on in the next chat.** Your records hold the work, not an app's memory. A new chat, in either model, reads them, says what it read and what it can't see, and checks what the last one called done.
 - **Works with other people.** A project has one shared record, apart from your private ones, with who decided what and what was agreed about credit and AI.
 - **Knows its own model.** Each edition says what its model tends to get wrong, refuse or pass on, [with sources and dates](ricercar/references/models.md).
 - **Shows its decisions.** When it builds something with you, it lists the choices you didn't ask for.
@@ -40,6 +41,8 @@ Really, upon installation, what you could do is have your assistant, with Ricerc
 - **Claude Code:** copy the inner `ricercar` folder into `~/.claude/skills/`.
 - **Codex:** copy `astra/ricercar` into `~/.agents/skills/`, then type `$ricercar`. In the ChatGPT desktop app, type `@` and choose it. This hasn't been tested.
 - **Other assistants:** paste the text of `SKILL.md` below the second `---` into a project's or custom assistant's instructions, and attach the `references` and `templates` files. This hasn't been tested.
+
+To help new chats find your records, add the line in [`across.md`](ricercar/references/across.md) to your assistant's own instructions, for every session or for one project.
 
 Then type `/ricercar`, or ask for help with something you're learning. `/ricercar off` stops it for the rest of the chat. Its instructions stay in the chat, though, so if you want an assistant's plain opinion, open a new one.
 

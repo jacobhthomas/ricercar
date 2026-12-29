@@ -5,7 +5,7 @@
   library.py add paper.pdf --key noether1918 --title "…" --authors "…" --date 1918
   library.py search "symmetry breaking"  every page or line that has all the words, in every source
   library.py show noether1918 4          the text of page 4 (or lines 80-120 of a source without pages)
-  library.py check notes.md              is every quotation really in its source, on the page given?
+  library.py check notes.md              is every quotation really in its source, on the page given, and does every place exist?
   library.py list                        what is here
   library.py newer                       which arXiv papers have a later version than yours
 
@@ -13,13 +13,15 @@ Quotations are written “exact words” [key, p. 4]. Pages are counted from the
 The library is ./library unless you give --library. It needs Python 3.9 or later, and pdftotext or pypdf for PDFs.
 The files are other people's work. The library tells git to ignore it; keep it out of anything else that is public.
 """
-import argparse, datetime, functools, gzip, hashlib, html, io, json, pathlib, re, shutil, subprocess, sys, tarfile, time, unicodedata
+import argparse, datetime, functools, gzip, hashlib, html, io, json, os, pathlib, re, shutil, subprocess, sys, tarfile, time, unicodedata
 import urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 ARXIV = re.compile(r"(?:arxiv:|https?://(?:www\.)?arxiv\.org/(?:abs|pdf)/)?(\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7})(v\d+)?(?:\.pdf)?$", re.I)
 PAGE = "[[p. %d]]"
 CITE = re.compile(r"[“\"]([^“”\"]+?)[”\"]\s*\[([\w.+-]+)(?:,\s*([^\]]*))?\]")
+PLACED = re.compile(r"\[([\w.+-]+),\s*([^\]]+)\](?!\()")
+PLACE = re.compile(r"pp?\.|lines?\b|l\.|theorem|thm|lemma|prop|corollar|cor\.|def|section|sec\.|§|chapter|ch\.|fig|table|eq|appendix|app\.|algorithm|remark|example|conjecture|abstract", re.I)
 MAX_TEX = 20_000_000
 # Old TeX fonts have no table of letters, so "fi" and its relatives come out as control characters.
 LIGATURES = {0x1B: "ff", 0x1C: "fi", 0x1D: "fl", 0x1E: "ffi", 0x1F: "ffl", 0x0B: "ff", 0x0C: "fi", 0x0E: "ffi", 0x0F: "ffl"}
@@ -134,8 +136,7 @@ def add(args, lib):
     key = make_key(meta, args.key, lib)
     if (lib / key).exists():
         stop(f"{key} is taken; give another --key")
-    folder = lib / (key + ".part")
-    shutil.rmtree(folder, ignore_errors=True)
+    folder = lib / f"{key}.{os.getpid()}.part"           # its own, in case another chat is adding the same source
     folder.mkdir(parents=True)
     if not (lib / ".gitignore").exists():                # other people's work: git leaves the whole folder alone
         (lib / ".gitignore").write_text("*\n", encoding="utf-8")
@@ -165,7 +166,11 @@ def add(args, lib):
     except BaseException:
         shutil.rmtree(folder, ignore_errors=True)
         raise
-    folder.rename(lib / key)
+    try:
+        folder.rename(lib / key)
+    except OSError:
+        shutil.rmtree(folder, ignore_errors=True)
+        stop(f"{key} was added meanwhile, perhaps by another chat")
     print(f"Added {key}: {meta['title']}" + (f", {meta['pages']} pages" if "pages" in meta else "") + (", with its TeX" if tex.strip() else ""))
     if meta.get("empty pages"):
         print(f"Almost no text could be read on pages {', '.join(map(str, meta['empty pages']))}: figures or scans. Look at them in the PDF.")
@@ -190,7 +195,8 @@ def plain(text):
     text = re.sub("[⁰¹²³⁴-⁹]+", lambda m: "^" + m[0], text)      # so that 10² isn't taken for 102
     text = unicodedata.normalize("NFKC", text).replace("\u00ad", "").casefold()
     text = re.sub(r"[‘’‛`´]", "'", re.sub(r"[“”„«»]", '"', re.sub(r"[‐‑‒–—―−]", "-", text)))
-    return re.sub(r"\s+", " ", re.sub(r"(?<=[^\W\d_])-\s*(?=[^\W\d_])", "", text)).strip()
+    text = re.sub(r"(?<=[^\W\d_]{2})-\s*(?=[^\W\d_])|(?<=[^\W\d_])-\s*(?=[^\W\d_]{2})", "", text)      # broken or joined words, but not x-y
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def search(args, lib):
@@ -247,51 +253,101 @@ def joined_text(folder):
     return joined, marks
 
 
+def whole(text, start, end, loose=(False, False)):
+    """False if the words between start and end were cut out of a longer word or number: 0.1 from 0.15, 5 from -5, stable from unstable."""
+    first, last, before, after = text[start], text[end - 1], text[max(0, start - 2):start], text[end:end + 2]
+    if first.isdigit() and (re.search(r"\d[.,]?$|\^$|[.]$", before) or re.search(r"(?:^|[^\w)\]])-$", before)):
+        return False
+    if last.isdigit() and re.match(r"\d|[.,]\d|%", after):
+        return False
+    if last.isalnum() and after[:1] == "^":
+        return False
+    return not (first.isalnum() and before[-1:].isalnum() and not (loose[0] and first.isalpha())
+                or last.isalnum() and after[:1].isalnum() and not (loose[1] and last.isalpha()))
+
+
 def find_quote(quote, folder):
-    """Where a quotation is, as a set of pages (lines count as negative; "tex" if only the TeX has it), and what its dots leave out."""
-    pieces = [p for p in (plain(x).strip(" .,;:") for x in re.split(r"…|\.\.\.|\[[^\]]*\]", quote)) if p]
+    """Where a quotation is, as a set of pages (lines count as negative; "tex" if only the TeX has it), what its dots leave out,
+    the longer word or number it was cut from if that is the only place, and what else its sentence says."""
+    cut_at, bits = r"(…|\.\.\.|\[[^\]]*\])", []
+    split = re.split(cut_at, quote)
+    for i in range(0, len(split), 2):                    # a word may be cut off next to [brackets], where the writer changed it openly
+        piece = plain(split[i]).strip(" .,;:")
+        if piece:
+            bits.append((piece, (i > 0 and split[i - 1][0] == "[", i + 1 < len(split) and split[i + 1][0] == "[")))
     joined, marks = joined_text(folder)
     page_at = lambda at: [place for start, place in marks if start <= at][-1:] or [marks[0][1]]
-    found, left_out, start = set(), [], joined.find(pieces[0]) if pieces else -1
-    while start >= 0:
-        at, gaps, good = start + len(pieces[0]), [], True
-        for piece in pieces[1:]:
-            later = joined.find(piece, at)
+    found, left_out, cut, around = set(), [], "", []
+    def spots(text, piece, loose, since=0):
+        nonlocal cut
+        at = text.find(piece, since)
+        while at >= 0:
+            if whole(text, at, at + len(piece), loose):
+                yield at
+            elif not cut:
+                cut = text[max(0, text.rfind(" ", 0, at) + 1):(text.find(" ", at + len(piece)) + 1 or len(text) + 1) - 1]
+            at = text.find(piece, at + 1)
+    for start in spots(joined, *bits[0]) if bits else ():
+        at, gaps = start + len(bits[0][0]), []
+        for piece, loose in bits[1:]:
+            later = next(spots(joined, piece, loose, at), -1)
             if later < 0 or later - at > 3000:
-                good = False
                 break
             gaps.append(joined[at:later].strip())
             at = later + len(piece)
-        if good:
-            left_out = left_out if found else gaps
+        else:
+            if not found:
+                left_out = gaps
+                earlier = re.split(r"[.;!?] ", joined[max(0, start - 200):start])[-1].strip()
+                later = re.match(r"(?:[^.;!?]|[.;!?](?! ))*", joined[at:at + 200])[0].strip()
+                around = [x for x in (earlier, later.strip(" .,;:")) if x]        # all of it: no list of words catches every limit
             found |= set(page_at(start)) | set(page_at(at - 1))
-        start = joined.find(pieces[0], start + 1)
-    if not found and pieces and (folder / "tex.txt").exists():
-        if all(piece in plain((folder / "tex.txt").read_text(encoding="utf-8")) for piece in pieces):
-            return {"tex"}, []
-    return found, left_out
+    if not found and bits and (folder / "tex.txt").exists():
+        tex = plain((folder / "tex.txt").read_text(encoding="utf-8"))
+        if all(next(spots(tex, *bit), None) is not None for bit in bits):
+            return {"tex"}, [], "", []
+    return found, left_out, "" if found else cut, around
 
 
 TURNS = re.compile(r"\b(not|no|never|none|neither|nor|cannot|without|except|unless|only|fail(?:s|ed)?|if|\w+n't)\b")
+LABEL = re.compile(r"(theorem|lemma|proposition|corollary|definition|conjecture|algorithm|table|fig)(?:ure)?s?\.?\s*([a-z]?\d+(?:\.\d+)*)", re.I)
+
+
+def place_missing(key, where, lib):
+    """(what is wrong, what to look at) with a place that a note gives: a source that isn't here, a page past the end, a theorem never mentioned."""
+    folder = lib / key
+    if not (folder / "meta.json").exists():
+        return "no such source in the library", ""
+    parts = pages_of(folder)
+    paged, last = bool(parts[0][0]), parts[-1][0] or len(parts[0][1].splitlines())
+    given = re.search((r"\bpp?\." if paged else r"\b(?:lines?|l\.)") + r"\s*(\d+)(?:\s*[-–]\s*(\d+))?", where)
+    if given and not 1 <= int(given[1]) <= int(given[2] or given[1]) <= last:
+        return f"the source has {last} {'pages' if paged else 'lines'}", ""
+    label = LABEL.search(where)
+    if label and not re.search(rf"{label[1].casefold()}(?:ure)?s?\.?\s*{re.escape(label[2].casefold())}(?!\w|\.\d)", joined_text(folder)[0]):
+        return "", f"the text never says “{label[0]}”"
+    return "", ""
 
 
 def check(args, lib):
     """Says what it looked at as well as what it found: a check that looked at nothing must not read as a pass."""
     text = pathlib.Path(args.file).read_text(encoding="utf-8")
-    good, bad, look, unplaced, cited = 0, [], [], 0, set()
+    good, bad, look, unplaced, cited, line_at = 0, [], [], 0, {}, lambda at: text.count("\n", 0, at) + 1
     for m in CITE.finditer(text):
-        cited.add(m.start())
+        cited[m.start()] = m.end()
         quote, key, where = re.sub(r"\n[ \t]*>", "\n", m[1]), m[2], m[3] or ""
-        line, folder = text.count("\n", 0, m.start()) + 1, lib / key
-        name = f"line {line}: “{' '.join(quote.split())[:70]}” [{key}{', ' + where if where else ''}]: "
+        folder = lib / key
+        name = f"line {line_at(m.start())}: “{' '.join(quote.split())[:70]}” [{key}{', ' + where if where else ''}]: "
         if not (folder / "meta.json").exists():
             bad.append(name + "no such source in the library")
             continue
-        (found, left_out), paged = find_quote(quote, folder), bool(pages_of(folder)[0][0])
+        (found, left_out, cut, around), paged = find_quote(quote, folder), bool(pages_of(folder)[0][0])
         place = re.search((r"\bpp?\." if paged else r"\b(?:lines?|l\.)") + r"\s*(\d+)(?:\s*[-–]\s*(\d+))?", where)
         asked = {n if paged else -n for n in range(int(place[1]), int(place[2] or place[1]) + 1)} if place else set()
         turned = [w for gap in left_out for w in TURNS.findall(gap)]
-        if not found:
+        if cut:
+            bad.append(name + f"cut out of a longer word or number. The source has “{cut}”")
+        elif not found:
             bad.append(name + "not found in the text. Open the source: it may be misquoted, or hold mathematics, a figure or a page heading that got in the way")
         elif place and not found & ({"tex"} | asked):
             bad.append(name + "found, but on " + ("p. " if paged else "line ") + ", ".join(str(abs(n)) for n in sorted(found, key=abs)))
@@ -303,30 +359,56 @@ def check(args, lib):
             good += 1
             unplaced += not place
             look += [name + f"the dots leave out “{gap[:160]}{'…' if len(gap) > 160 else ''}”" for gap in left_out if gap]
+            look += [name + f"the sentence also says “{x[:160]}”" for x in around]
     for m in re.finditer(r"[“\"]([^“”\"]+)[”\"]", text):
         if m.start() not in cited and len(m[1].split()) > 2:
-            bad.append(f"line {text.count(chr(10), 0, m.start()) + 1}: “{' '.join(m[1].split())[:70]}”: names no source")
+            bad.append(f"line {line_at(m.start())}: “{' '.join(m[1].split())[:70]}”: names no source")
     for m in re.finditer(r"(?:^[ \t]*>.*\n?)+", text, re.M):
         if not re.search("[“\"]", m[0]) and not re.match(r"\s*>\s*Distilled by", m[0]):
-            bad.append(f"line {text.count(chr(10), 0, m.start()) + 1}: set as a quotation without quotation marks, so it wasn't checked")
-    section, claims, loose, heads = "", 0, [], []
-    for n, line in enumerate(text.splitlines(), 1):
+            bad.append(f"line {line_at(m.start())}: set as a quotation without quotation marks, so it wasn't checked")
+    wrong, seen = set(), set()                           # every other place the note gives, whether or not there is a quotation
+    for m in PLACED.finditer(text):
+        key, quoted = m[1], m.end() in cited.values()
+        for n, part in enumerate(m[2].split(";")):
+            other = re.match(r"\s*([\w.+-]+),\s*(.+)", part)
+            key, where = (other[1], other[2]) if other and PLACE.match(other[2]) else (key, part.strip())
+            if not PLACE.match(where) and not (lib / key / "meta.json").exists() and not re.search(r"[A-Za-z].*\d", key):
+                continue                                 # [0, 1] is an interval, not a place
+            seen.add(m.start())
+            fault, doubt = place_missing(key, where, lib)
+            if fault and not (quoted and n == 0):
+                bad.append(f"line {line_at(m.start())}: [{key}, {where}]: {fault}")
+            if fault:
+                wrong.add(m.start())
+            if doubt:
+                look.append(f"line {line_at(m.start())}: [{key}, {where}]: {doubt}")
+    section, claims, heads, at = "", [], [], 0
+    for line in text.splitlines(keepends=True):
         if line.startswith("#"):
-            section = line.strip("# ").casefold(); heads.append(section)
-        elif section.startswith("what it says") and re.match(r"\s*[-*\d]+[.)]?\s+\S", line):
-            claims += 1
-            if not re.search(r"\[[\w.+-]+,[^\]]+\]", line):
-                loose.append(f"line {n}: no place given: {line.strip()[:80]}")
+            section = line.strip("# \n").casefold(); heads.append(section)
+        elif section.startswith("what it says") and re.match(r"\s*(?:[-*]|\d+[.)])\s+\S", line):
+            claims.append([at, line])
+        elif section.startswith("what it says") and line.strip() and claims and claims[-1][0] + len(claims[-1][1]) == at:
+            claims[-1][1] += line                        # a claim can run over several lines
+        elif section.startswith("what it says") and line.strip() and not line.startswith("Every line gives its place."):
+            bad.append(f"line {line_at(at)}: outside the list, so its place wasn't checked: {line.strip()[:80]}")
+        at += len(line)
+    placed = 0
+    for start, words in claims:
+        given = [start + m.start() for m in PLACED.finditer(words) if start + m.start() in seen]
+        if not given:
+            bad.append(f"line {line_at(start)}: no place given: {' '.join(words.split())[:80]}")
+        placed += bool(given) and not wrong & set(given)
     if heads and heads[0].startswith("distilled") and not claims:
         bad.append("there are no claims under “What it says”, so none were looked at")
-    if not cited and not claims and not bad:
+    if not cited and not claims and not bad and not PLACED.search(text):
         bad.append("nothing was checked: no quotation here names a source")
-    print("\n".join(bad + loose + [f"look: {x}" for x in look]), end="\n" if bad or loose or look else "")
+    print("\n".join(bad + [f"look: {x}" for x in look]), end="\n" if bad or look else "")
     print(f"{good} of {len(cited)} quotations found where the note says."
           + (f" {unplaced} place{'' if unplaced == 1 else 's'} can't be checked here, such as a theorem or a section." if unplaced else "")
-          + (f" {claims - len(loose)} of {claims} claims give a place." if claims else "")
+          + (f" {placed} of {len(claims)} claims give a place that exists." if claims else "")
           + " This compares words. It doesn't check that a paraphrase is fair.")
-    sys.exit(bool(bad or loose))
+    sys.exit(bool(bad))
 
 
 def listing(args, lib):

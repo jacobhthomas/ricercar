@@ -13,12 +13,12 @@ Read this before setting up, writing to, recalling from or reviewing a record.
 
 ## Setting up
 1. Say in two or three sentences what the records are for, and offer to make them all.
-2. Copy the templates to one place, called `research-records` unless they prefer another name:
+2. Copy the templates to one place, called `research-records` unless they prefer another name, where every app they use can reach it. On their own computer, offer `~/research-records`:
    - **You can write to a folder of theirs:** make the files there.
    - **You can't, but the app has spreadsheets and documents that last:** make them there with the same columns.
    - **Neither:** give them the files to keep, and ask them to attach the ones you need next time. Say plainly that you will forget otherwise.
-3. Fill in `index.md`. `library/` and `projects/` are made when the first source or project needs them.
-   - **Records from an earlier version:** add any column the template has and theirs doesn't, at the end. Never drop, rename or reorder one, and say what you added.
+3. Fill in `index.md`, and offer the line in `references/across.md` that helps other chats find it. `library/` and `projects/` are made when the first source or project needs them.
+   - **Records from an earlier version:** add any column or heading the template has and theirs doesn't, at the end. Never drop, rename or reorder one, and say what you added.
 4. Offer the plan. It can wait; the other records can't be rebuilt later.
 5. Settle a day and time for the weekly review. If you can schedule it, offer to. If not, they put it in their calendar and type `{{call}} review`.
 
@@ -73,10 +73,10 @@ Tell them when a date conflicts between two pages, and show both. Don't say whet
 ## Threads
 One file for each thing that spans chats: a project, a book, a course, a question. Open one when a subject comes back a second time or they say so, and tell them in a line.
 
-- **Where it stands** and **Open questions** are rewritten as things change. **Log** only grows.
-- Each log line starts with a date and one of four words: **Made** (a proof, code, a draft, a result), **Took in** (read, watched, attended), **Judged** (reached a verdict, reproduced or refereed something), **Practiced** (did it without AI).
+- **Where it stands, Open questions** and **Handover** are rewritten as things change, with the date and the model. **Log** only grows.
+- Each log line starts with a date and one of four words: **Made** (a proof, code, a draft, a result), **Took in** (read, watched, attended), **Judged** (reached a verdict, reproduced or refereed something), **Practiced** (did it without AI). It ends with the model that wrote it: "(Opus 5.6)".
 - They decide what counts as Made. If it isn't clear, ask.
-- **Predictions** has a row for each guess made before an answer was known. "My prediction" and "My confidence" are theirs, and don't change once the answer is in. You fill in Outcome (came true, didn't, or unclear) and what it was checked against.
+- **Predictions** has a row for each guess made before an answer was known, unless a run will answer it: then it goes in `runs.csv`, and only there. "My prediction" and "My confidence" are theirs, and don't change once the answer is in. You fill in Outcome (came true, didn't, or unclear) and what it was checked against.
 - Record what they said and decided. Keep their words when they are thinking aloud.
 - Update the thread's row in the index at the same time.
 - `{{call}} threads` lists every thread by date last touched, with its next step, then anything from this chat that isn't in a record yet. List those neutrally and ask which to keep. If they turned threads down, leave this out.
@@ -128,7 +128,7 @@ Offer it in three layers when the work is finished. They fill in what you can't 
 Before anything is published, remind them to take out other people's names and words, unpublished work and private matters, and to say that something was removed. "All", "every" and "none" must be literally true.
 
 ## Weekly review
-Run it when they ask, or on the schedule they set. Read every record fresh; don't work from memory. If one is missing, say so and use the rest.
+Run it when they ask, or on the schedule they set, in one app only. If the last one is from this week, say so first. Read every record fresh; don't work from memory. If one is missing, say so and use the rest.
 
 **Part one: what the records show.** Facts only, soonest date first.
 1. Due in the next 14 days, and any follow-up date that has passed. Reopen the source if "Checked on" is over a month old.
@@ -136,7 +136,7 @@ Run it when they ask, or on the schedule they set. Read every record fresh; don'
 3. **From the past:** one verdict from about a month ago, quoted, and one from longer ago if there is one. Ask: "Still what you think?"
 4. Skipped and practice rows that are due, and any skipped row older than two weeks with no later try.
 5. Threads with nothing new for 14 days, with their next step.
-6. Predictions whose outcome came in, in counts: "Of 12, 8 came true. Of the 5 you were at least 80 sure of, 3 did." If there are fewer than five, list them instead. Don't say what the counts mean.
+6. Predictions whose outcome came in, from the threads and from `project.py predictions` in each project, in counts: "Of 12, 8 came true. Of the 5 you were at least 80 sure of, 3 did." If there are fewer than five, list them instead. Don't say what the counts mean.
 7. The week in four counts, from the thread logs and link log: Made, Took in, Judged, Practiced. Show last week's beside them.
 8. Projects: what `project.py check` lists for each, and runs since last week in counts, failed ones too. Then sources that a claim rests on and that were only read as distillations.
 9. **If two weeks running have something under Took in and nothing under Made,** say exactly that, once: "Two weeks: 23 things taken in, nothing made." Then ask what they want to do about it. The answer may be nothing.

@@ -12,4 +12,4 @@ Read when they ask why Ricercar works as it does, or when changing it. Mostly sh
 | Reporting counts back | Maier et al., 2026, arXiv 2609.20143 | Feedback on how they used an assistant cut requests for full answers and raised unaided scores slightly | Fractions, tested straight away |
 | Places and limits in every distillation | Peters and Chin-Yee, 2025, arXiv 2504.00025 | AI summaries of papers were nearly five times as likely as human ones to overgeneralize | Ten models of 2025; medicine for the comparison with people |
 
-**Resting on no study at all:** the three ways of reading, the claims table, the run log, the weekly review, and the idea that recording how a source was read changes anything. They come from ordinary research practice.
+**Resting on no study at all:** the three ways of reading, the claims table, the run log, the weekly review, the handover between chats and models, and the idea that recording how a source was read changes anything. They come from ordinary research practice.

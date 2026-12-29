@@ -7,6 +7,7 @@
 - Practice and skipped steps due:
 - Quiet threads:
 - Predictions, and what happened:
+- Projects: gaps, runs since last week, sources only distilled:
 
 | | Made | Took in | Judged | Practiced |
 |---|---|---|---|---|

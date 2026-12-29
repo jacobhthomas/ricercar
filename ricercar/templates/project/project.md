@@ -16,3 +16,10 @@
 
 ## How to run it again
 [What someone else needs: data, code, commands, how long it takes.]
+
+## Handover
+*From [person or model], [date].*
+- **Done,** and where to see it:
+- **Not done:**
+- **Least sure of:**
+- **Check first:**

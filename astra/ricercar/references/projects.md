@@ -31,7 +31,7 @@ Offer to search before weeks of work, and again before writing up. Give results 
 | State | Them | open, standing or withdrawn. Never delete a row |
 | My confidence, My notes | Them | |
 
-`project.py check` lists gaps in the tables: a proof that rests on a guess, a result with no finished run, a source read only as a distillation, a claim nobody has checked. `trace C5` shows what C5 rests on. `impact C2` shows what falls if C2 does. Run `impact` whenever a claim is withdrawn. None of these knows whether a claim is true.
+`project.py check` lists gaps in the tables: a proof that rests on a guess, a result with no finished run, a source read only as a distillation, a claim nobody has checked. `trace C5` shows what C5 rests on. `impact C2` shows what falls if C2 does, and `impact noether1918` what leans on a source. Run `impact` whenever a claim is withdrawn or a source is retracted or corrected. None of these knows whether a claim is true.
 
 ## Gaps in the argument
 The table can't see inside a proof or a design. You look, claim by claim:
@@ -45,10 +45,12 @@ Give the place, the case and what would settle it. Leave what it means to them.
 
 ## Runs
 ```
-project.py run --question "Does the offset vanish?" --prediction "below 0.01" --confidence 70 --claim C3 --seed 7 -- python sweep.py --n 100
+project.py run --question "Does the offset vanish?" --prediction "below 0.01" --confidence 70 --claim C3 --seed 7 --by "Opus 5.6" -- python sweep.py --n 100
+project.py result R4 "offset 0.004" --came-true yes
 ```
-It writes the row before the command starts, so a crash leaves a trace, then keeps the output, the code version and the outcome. It leaves out keys and passwords it recognizes and says so, but it can miss some: keep them out of commands, and read `runs/` before sharing it, since output can hold names and paths. On a cluster, record the submission and fill in the outcome from the job's own log. If you can't run it, add the rows by hand in the same columns.
+`run` writes the row before the command starts, so a crash leaves a trace, then keeps the output, the code version and the outcome. Several can run at once, from any chat. It leaves out keys and passwords it recognizes and says so, but it can miss some: keep them out of commands, and read `runs/` before sharing it, since output can hold names and paths. On a cluster, record the submission and fill in the outcome from the job's own log. If you can't run it, add the rows by hand in the same columns.
 
+- `result` writes what the run showed, and whether the prediction held: yes, no or unclear. They say which; ask if it isn't plain. It won't take a prediction after the fact. `predictions` gives the counts.
 - Results that say no stay in the table and get reported with the rest.
 - Set the threshold before the run. If it changes afterwards, that is a decision, and goes in `decisions.md`.
 - Every number in a figure or a paper should lead back to a run.

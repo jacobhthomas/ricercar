@@ -54,6 +54,16 @@ class Library(Base):
         self.assertEqual(self.check("“The rate was 102 per second” [drug, line 2]")[0], 1)
         self.assertEqual(self.check("“The rate was 10² per second” [drug, line 2]")[0], 0)
 
+    def test_rest_of_the_sentence_is_always_shown(self):
+        (self.dir / "trial.txt").write_text("Results were significant in one of nine tests.\nWe conjecture that the bound holds.\n", encoding="utf-8"); self.call(LIB, "add", "trial.txt", "--key", "t")
+        for quote, rest in [("“Results were significant” [t, line 1]", "in one of nine tests"), ("“the bound holds” [t, line 2]", "we conjecture that")]:
+            code, said = self.check(quote); self.assertEqual((code, rest in said), (0, True), said)
+
+    def test_a_claim_outside_the_list_is_not_passed_over(self):
+        code, said = self.check("# Distilled: x\n## What it says\nIt cured everyone.\n\n- A claim [essay, line 2]\n"); self.assertEqual((code, "It cured everyone" in said), (1, True), said)
+        head = (ROOT / "source/templates/distillation.md").read_text(encoding="utf-8").split("- …")[0]
+        self.assertEqual(self.check(head + "- A claim that runs\n  over two lines [essay, line 2]\n")[0], 0)
+
     def test_places_are_checked_or_said_not_to_be(self):
         code, said = self.check("“willing to be wrong” [essay, line 3]"); self.assertEqual((code, "on line 2" in said), (1, True), said)
         code, said = self.check("“willing to be wrong” [essay, Theorem 2]"); self.assertEqual((code, "1 place can't be checked" in said), (0, True), said)
@@ -114,7 +124,7 @@ class Library(Base):
         self.assertEqual((meta["version"], meta["title"], meta["date"], meta["empty pages"]), ("v2", "A Title", "2025-01-02", [2]))
         self.assertNotIn("rm", (lib / "muller2025/tex.txt").read_text())
         self.assertFalse((self.dir.parent / "evil.tex").exists())
-        self.assertEqual(library.find_quote("is unitary", lib / "muller2025"), ({"tex"}, []))
+        self.assertEqual(library.find_quote("is unitary", lib / "muller2025"), ({"tex"}, [], "", []))
         for version, comment, count in [("v2", "", "0 of 1"), ("v3", "", "1 of 1"), ("v2", "This paper has been withdrawn", "1 of 1")]:
             out = io.StringIO()
             with mock.patch.object(library, "fetch", lambda url: self.feed(version, comment)), mock.patch("sys.stdout", out):
@@ -186,7 +196,7 @@ class Project(Base):
             (self.dir / "links.csv").write_text(f"Title,Library key,How it was read\nX,noether1918,\"{how}\"\n")
             self.assertEqual(self.p("check", "--library", "../lib", "--links", "../links.csv")[0], code)
         self.table("claims", [self.claim("C1", "source", "hilbert1900")])
-        self.assertIn("names none", self.p("check", "--library", "../lib", "--links", "../links.csv")[1])
+        self.assertIn("isn't in the library", self.p("check", "--library", "../lib", "--links", "../links.csv")[1])
 
     def test_runs_are_kept_whatever_happens(self):
         self.table("claims", [self.claim("C1", "computed")])
@@ -203,12 +213,12 @@ class Project(Base):
 
     def test_secrets_are_not_written_down(self):
         home = str(pathlib.Path.home()); key = "sk-test1234567890abcdefghijkl"
-        code, said = self.p("run", "--", sys.executable, "-c", f"print('token: {key} and 0.30')", f"--api-key={key}", "--password", "hunter22", "https://me:hunter22@example.org/x", home + "/data.csv", "--seed", "7", "--tokens", "512")
+        code, said = self.p("run", "--", sys.executable, "-c", f"print('token: {key} and 0.30')", f"--api-key={key}", "--password", "hunter22", "https://me:hunter22@example.org/x", "postgresql://me:p@ss!w0rd@db.example.org/x", home + "/data.csv", "--seed", "7", "--tokens", "512")
         row, out = self.rows("runs")[0], (self.at / "runs/R1.txt").read_text()
-        for secret in (key, "hunter22"): self.assertNotIn(secret, " ".join(row.values()) + out)
+        for secret in (key, "hunter22", "ss!w0rd"): self.assertNotIn(secret, " ".join(row.values()) + out)
         self.assertNotIn(home + "/data.csv", row["Command"]); self.assertIn("and 0.30", out)
         for kept in ("--seed 7", "--tokens 512", "/data.csv"): self.assertIn(kept, row["Command"])
-        self.assertIn("left out", said)
+        self.assertIn("Left out", said)
 
     def test_results_are_not_mistaken_for_secrets(self):
         lines = ["loss_per_token=0.345678", "token 0.345678 ok", "the secret ingredient", "token: 1,234,567", "password_strength: 12.5e-10", "tokens=512000", "tasks-and-more-words"]

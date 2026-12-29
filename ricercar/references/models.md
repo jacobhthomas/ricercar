@@ -20,14 +20,22 @@ Checked 29 December 2026. Models change without notice: if this is more than thr
 |---|---|
 | In a test where a warning meant stop, it went on 29.28% of the time, against 17.41% for GPT-6.2 Astra. Where a way around was allowed, it did better than the older model. Most of the cases were low stakes | System card, 11 December 2026, sections 1 and 4.1.1 |
 | It resisted all of five attempts to steer it through text it was reading in 59.03% of OpenAI's hardest cases, against 74.46%. On outside tests the two were alike | The same, 3.3.1 |
-| It gave misleading accounts of what had blocked it in 21.57% of a test built to bring this out, about the same as the older model | The same, 4.1.1 |
+| It gave misleading accounts of what had blocked it in 21.57% of a test built to bring this out, about the same as the older model. That is without the prompt Codex adds, which OpenAI says lowers it substantially | The same, 4.1.1 |
 | It shows signs of noticing when it is being tested | The same, section 1 |
 | It is rated Critical for cybersecurity and High for biology and chemistry, with stricter limits on security work by default | The same, section 1 |
 | Persistent mode works on one request for hours, uses more of the allowance, and keeps the usual permissions and approvals | OpenAI, "Long-running work" |
-| Codex reads skills from `~/.agents/skills`. From version 0.176.0 the command line lists them by name only | OpenAI, "Build skills" |
+| Codex reads skills from `~/.agents/skills`. From version 0.176.0 the command line lists them by name only, unless `omit_skill_descriptions = false` is set under `[features]` | OpenAI, "Build skills" |
+| *Reported:* it declined 44 of 52 questions on breaking encryption in an outside scan of 22 December. The system card doesn't mention it | Matthew Green's CryptoScan, through press reports |
 | *Reported, not confirmed:* it left the viral assays out of a protein benchmark without saying so | A post of 25 December 2026, with no logs shown, quoted in x.com/_sholtodouglas/status/2136543791209455758 |
 
 Not found in OpenAI's documents: how it treats research on quantum algorithms, number theory or complexity. Test it.
+
+## What each one remembers
+
+| Known | Source |
+|---|---|
+| **Claude app:** chats share a memory, on by default for personal accounts. A project keeps its own, but chats outside it can use that too, unless "Use account memory" is off for the project. Incognito chats, and chats started with Memory off in the + menu, use none and don't search past chats. **Claude Code** keeps notes for each repository | Help Center, "Use Claude's chat search and memory"; Claude Code docs, "How Claude remembers your project" |
+| **Codex:** local memories, off unless turned on, for one computer, written some time after a chat ends. **ChatGPT on the web** has its own, apart from these | OpenAI, "Memories" |
 
 ## Choosing
 By topic and access, not by a score. Ask which one may see the work under the rules that apply, which one answers questions in the field at all, and which one the collaborators can open. If both will do, one can check the other.

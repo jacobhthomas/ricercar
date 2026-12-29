@@ -22,13 +22,10 @@ Offer these once, when a second person joins. The answers go in `decisions.md`, 
 - Refereeing: many journals don't allow a manuscript under review to be given to an AI tool. Ask what the journal says first.
 
 ## Handing over
-When work passes from one person to another, or from you to them, four lines in the thread or `project.md`:
-> **Done:** … **Not done:** … **Least sure of:** … **Check first:** …
-
-Give the claims and runs by number. The person receiving it picks one to redo.
+When work passes from one person to another, fill in the Handover in `project.md`. Give the claims and runs by number. The person receiving it picks one to redo.
 
 ## When they disagree
 Write both views down, each in its owner's words, with what would settle it. Don't take a side or suggest a compromise. If a run or a source could settle it, say which.
 
 ## Several assistants
-If collaborators use different models, the shared folder is what they have in common, not the chats. Log which model did what. A second model may check the first's work, if it is given the claim and the source and not the first one's opinion. Two models that agree aren't two witnesses: they may have learned the same mistake.
+If collaborators use different models, the shared folder is what they have in common, not the chats. Read `across.md`.

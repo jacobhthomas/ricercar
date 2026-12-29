@@ -1,0 +1,21 @@
+Ricercar: terms of use
+Copyright (c) 2026 Jacob H. Thomas
+
+This is deliberately not an open-source license such as MIT.
+
+You may, free of charge:
+- read, install and use Ricercar for learning, teaching and research
+- change it for your own use
+- share it, changed or not, if you credit Ricercar and Jacob H. Thomas, say what you changed, and keep these terms
+
+You may not, without written permission:
+- sell it, or include it in something you sell
+- use these files to train or fine-tune an AI model. Giving the skill to an assistant so that it follows the instructions is using it, not training on it
+
+What you make while using Ricercar, including your records, is yours.
+
+GitHub's own terms still apply to anyone who views or forks this repository there.
+
+Ricercar comes as it is, with no warranty. The author isn't responsible for any loss or harm that comes from using it.
+
+For anything else, ask: unity@jacobhthomas.com

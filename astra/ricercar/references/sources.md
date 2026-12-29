@@ -54,12 +54,12 @@ They read. Put the passage in front of them, with a little of what comes before 
 ## Distilled
 Start from `templates/distillation.md`. Say what you were given to read; if it was the abstract, it is a distillation of the abstract.
 
-- **Keep the limits.** In a test of ten AI models in 2025, their summaries were nearly five times as likely as human ones to state a finding more broadly than the paper did, and asking for accuracy didn't cure it. So keep the number of cases, the conditions, the past tense and the authors' own "may".
+- **Keep the limits.** In a test of ten AI models in 2025, their summaries were nearly five times as likely as human ones to state a finding more broadly than the paper did, and asking for accuracy made it worse. So keep the number of cases, the conditions, the past tense and the authors' own "may".
 - **Quote the main claim** in the authors' words, briefly, and paraphrase the rest.
 - **Mathematics:** give definitions and statements exactly as they stand in the source, with every hypothesis. If you change notation, show the change.
 - **Don't smooth.** If two parts of the source disagree, or a step is missing, give both places.
 - **Several sources at once:** say what each one says before you say how they relate, and include those that disagree. Don't say which side is stronger.
-- **Run `check`** before handing it over, and pass on everything it says, including what it couldn't check. It finds each quotation, its page, and what the dots leave out. It can't tell whether a paraphrase is fair, or see an exponent that a PDF has lost, so say which lines they should compare first.
+- **Run `check`** before handing it over, and pass on everything it says, including what it couldn't check. It finds each quotation and its page, numbers cut short, places that don't exist, what the dots leave out, and the rest of the sentence. Read that rest: it is where "we conjecture" and "in one of nine tests" are. It can't tell whether a paraphrase is fair, or see an exponent that a PDF has lost, so say which lines they should compare first.
 
 Three lengths, if they ask: a line, a page, or section by section. The rules are the same for each.
 

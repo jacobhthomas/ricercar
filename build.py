@@ -25,7 +25,7 @@ def build(ed, into):
             out.parent.mkdir(parents=True, exist_ok=True)
             data = f.read_bytes()
             if f.suffix == ".md":
-                data = data.decode("utf-8").replace("{{model}}", ed["block"]).replace("{{call}}", ed["call"]).encode("utf-8")
+                data = data.decode("utf-8").replace("{{model}}", ed["block"]).replace("{{call}}", ed["call"]).replace("{{version}}", ed["version"]).replace("{{edition}}", ed["model"]).encode("utf-8")
             out.write_bytes(data)
 
 

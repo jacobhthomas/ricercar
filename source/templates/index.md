@@ -2,6 +2,8 @@
 
 Read this first. It says where everything is.
 
+**These records live at:** [path] · **Apps that use them:** [names]
+
 | Record | Where | Kept? |
 |---|---|---|
 | Link log | links.csv | |
@@ -11,7 +13,7 @@ Read this first. It says where everything is.
 | Library of sources | library/ | |
 | Projects | projects/, or: | |
 | Reviews | reviews.md | |
-| AI-use log, for work others will see | ai-log.csv | |
+| AI-use logs, one for each piece of work others will see | ai-log.csv, or: | |
 
 **Weekly review:** [day and time] · **Last done:** [date]
 
@@ -19,5 +21,5 @@ Read this first. It says where everything is.
 
 ## Threads
 
-| Thread | File | Last touched | Next step |
-|---|---|---|---|
+| Thread | File | Last touched | Next step | Last by |
+|---|---|---|---|---|

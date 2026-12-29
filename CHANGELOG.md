@@ -2,7 +2,18 @@
 
 From 5.6.0, the first two numbers are the model Ricercar is written for, and the third counts changes. A big jump in the number is not a big jump in the skill.
 
-## 5.6.2 and 6.3.0, draft of 29 December 2026
+## 5.6.3 and 6.3.1, draft of 29 December 2026
+Mostly from a second review, in another chat, which found six faults in 5.6.2 and 6.3.0 and fixed them.
+- **Runs that start together** no longer erase each other or share a number. A row lost while its run was going is put back.
+- **Quotations cut short** are refused (0.1 for 0.15, "stable" for "unstable"), and so are sources, pages and lines that don't exist. The rest of the sentence is always shown. Text outside the list of claims is pointed out.
+- **Sources under every kind of claim** are looked at, proofs included. `impact` takes a source.
+- **Predictions can be scored:** `project.py result`, `project.py predictions`.
+- **Passwords with special characters** are kept out of the records. Ordinary uses of "token" are left alone.
+- **Across chats and models:** `references/across.md`, a Handover in each thread and project, a card for chats that can't reach the records, `handoff`, and signed log lines. The records outrank what an app remembers.
+- **Corrected:** asking a model for accuracy made its summaries worse, not just no better; Astra's figure for misleading accounts is without the prompt Codex adds; its refusals on cryptanalysis are listed; what each app remembers.
+- Fifty-eight tests. Eleven more cases, in `tests/cases-across.md`. No case has been run.
+
+## 5.6.2 and 6.3.0, draft of 29 December 2026, never published
 Two editions from one source: 5.6.2 for Claude Opus 5.6, 6.3.0 for GPT-6.3 Astra. For researchers early in their careers as well as students.
 - **Primary sources.** A library of plain files, with `library.py` to add, search and quote them. Three ways to read: direct, guided, distilled. A distillation names its model, gives a place for every claim, and is never recorded as a reading.
 - **Projects.** Claims by kind, what each rests on, every run, every decision. `project.py` records runs, finds gaps in the tables, and shows what falls if a claim does.
