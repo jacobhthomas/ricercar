@@ -6,7 +6,7 @@ A skill for AI assistants, written for student researchers: people who value con
 
 Most assistants finish the work for you. Ricercar asks you to go first.
 
-**v5.6.0, untested with students.** The number is the model it's written for, Claude Opus 5.6, then a count of changes. It isn't a sign of maturity. Treat it as a hypothesis. If it fails you, [say how](../../issues).
+**v5.6.1, untested with students.** The number is the model it's written for, Claude Opus 5.6, then a count of changes. It isn't a sign of maturity. Treat it as a hypothesis. If it fails you, [say how](../../issues).
 
 ## What it does
 
@@ -27,9 +27,10 @@ Really, upon installation, what you could do is have your assistant, with Ricerc
 
 - **Claude app:** zip the inner `ricercar` folder and upload it where you manage your skills, if your plan allows it.
 - **Claude Code:** copy the inner `ricercar` folder into `~/.claude/skills/`.
+- **Codex:** copy the inner `ricercar` folder into `~/.agents/skills/`. This hasn't been tested.
 - **Other assistants:** paste the text of `SKILL.md` below the second `---` into a project's or custom assistant's instructions, and attach the `references` and `templates` files. This hasn't been tested.
 
-Then type `/ricercar`, or ask for help with something you're learning.
+Then type `/ricercar`, or ask for help with something you're learning. `/ricercar off` stops it for the rest of the chat. Its instructions stay in the chat, though, so if you want an assistant's plain opinion, open a new one.
 
 ## Your records
 
@@ -43,6 +44,7 @@ The first time you use it, Ricercar offers to set up a few plain files. You can 
 | [Threads](ricercar/templates/thread.md) | One page for each project, book or question that takes more than one chat |
 | [Weekly review](ricercar/templates/review.md) | What the records show, then five questions only you can answer |
 | [Plan](ricercar/templates/plan.md) | Your direction, hours, goals, and what you're leaving out |
+| [AI-use log](ricercar/templates/ai-log.csv) | For work other people will see: what you asked, which model answered, what you kept, and how you checked it |
 
 Any column that starts with "My" is yours. Ricercar writes there only what you tell it to. Ask "what do I have on this?" and it gives you everything you logged, in date order, without saying which source is right.
 

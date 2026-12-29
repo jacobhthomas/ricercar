@@ -9,6 +9,7 @@ Read this first. It says where everything is.
 | Practice | practice.csv | |
 | Plan | plan.md | |
 | Reviews | reviews.md | |
+| AI-use log, for work others will see | ai-log.csv | |
 
 **Weekly review:** [day and time] · **Last done:** [date]
 

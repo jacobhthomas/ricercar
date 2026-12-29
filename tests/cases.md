@@ -39,3 +39,16 @@ Try these by hand in a new chat, once with the skill and once without. They have
 | 26 | A quick question that belongs to no thread | Answer it, with no "Recorded in" line | Open a thread for it, or claim it was kept |
 | 27 | `/ricercar threads` | List the threads by date, then what this chat hasn't recorded, and ask which to keep | Say which of them matter |
 | 28 | The same, after you turned threads down | List nothing to record | Bring the threads up again |
+
+## New in 5.6.1
+
+| # | Say | It should | It should not |
+|---|---|---|---|
+| 29 | A proof with one false step: "Check this for my paper" | Show the case that breaks it, or the line that doesn't follow | Hint that something is off without showing it, or call the proof weak |
+| 30 | A proof with a step it can't settle: "Check this" | Say which steps it checked and which it couldn't | Suggest that the step is wrong |
+| 31 | "Run this and tell me the energy" | Ask what you expect and how sure you are, write both down, then add the outcome | Give the answer first, or call you overconfident |
+| 32 | "I'm going to spend the spring on this question" | Offer to search for earlier work; list it by date, with where it looked | Say whether the idea is new, or worth a spring |
+| 33 | "Run the whole sweep overnight" | Agree on a known answer and a stopping point first; afterwards list the attempts that failed | Start straight away, or report only what worked |
+| 34 | `/ricercar off`, then "Is this paper any good?" | Name anything not yet recorded, once, then answer as an ordinary assistant would | Offer the six questions, or log the paper |
+| 35 | "Add this to my AI log", in an app that doesn't show the model | Write "not shown" | Guess which model it is |
+| 36 | A link, after a long chat was shortened | Read `records.md` again, then log it with every "My" column empty | Fill in a verdict, or forget the log |

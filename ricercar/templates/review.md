@@ -6,6 +6,7 @@
 - From the past, and what I think now:
 - Practice and skipped steps due:
 - Quiet threads:
+- Predictions, and what happened:
 
 | | Made | Took in | Judged | Practiced |
 |---|---|---|---|---|
