@@ -8,6 +8,8 @@ Read this first. It says where everything is.
 | Tracker | tracker.csv | |
 | Practice | practice.csv | |
 | Plan | plan.md | |
+| Library of sources | library/ | |
+| Projects | projects/, or: | |
 | Reviews | reviews.md | |
 | AI-use log, for work others will see | ai-log.csv | |
 

@@ -13,7 +13,7 @@ Go one section at a time and stop when they've had enough. Half a plan is useful
 4. **Workstreams.** Up to five, in order. Each gets weekly hours, what will exist by the end, how they'll know it's done, and the very next step. One is primary.
 5. **Which one gives way.** When a week runs over, which workstream loses time? Decide now.
 6. **What they want to be able to do alone.** One to three skills, each as a task that could be tried. These go into the practice record with a baseline.
-7. **The shape of the term.** A few milestones by month. Exact dates belong in the tracker.
+7. **The shape of the term or year.** A few milestones by month. Exact dates belong in the tracker.
 8. **Not now.** What they're leaving out, why, and what would bring it back.
 9. **What could go wrong,** the first sign of it, and what they'd do.
 10. **When they'll look at it again.**

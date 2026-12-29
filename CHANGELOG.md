@@ -2,6 +2,20 @@
 
 From 5.6.0, the first two numbers are the model Ricercar is written for, and the third counts changes. A big jump in the number is not a big jump in the skill.
 
+## 5.6.2 and 6.3.0, draft of 29 December 2026
+Two editions from one source: 5.6.2 for Claude Opus 5.6, 6.3.0 for GPT-6.3 Astra. For researchers early in their careers as well as students.
+- **Primary sources.** A library of plain files, with `library.py` to add, search and quote them. Three ways to read: direct, guided, distilled. A distillation names its model, gives a place for every claim, and is never recorded as a reading.
+- **Projects.** Claims by kind, what each rests on, every run, every decision. `project.py` records runs, finds gaps in the tables, and shows what falls if a claim does.
+- **Gaps in an argument** are named, with where and what would settle them. Before, only errors anyone could check were. Verdicts on worth are still left out.
+- **Collaborators** may appear in the records, and a project has a shared folder. Before, other people were left out altogether.
+- **Being asked for a summary** gets a summary. Before, it was withheld in favour of reading.
+- **Research on AI,** or with AI in the pipeline: a short guide, read only when it applies.
+- **Each model's known habits and refusals,** with sources and dates. What rests on one person's post is marked as reported, not confirmed.
+- Two studies added, one of them against a rule here. What rests on no study is listed.
+- **The checks say what they didn't check.** Tried on purpose, the first draft of these scripts passed a quotation whose dots hid a "not", a note with nothing in it to check, a project whose library was missing and a claim with no ID. Each is now caught and has a test.
+- **Less can leak.** The library tells git to ignore it. Keys and passwords of common shapes, and the path of your home folder, are left out of recorded commands. Numbers in results are left alone.
+- `build.py` makes both editions and checks them. Twenty-one tests for the scripts. Sixteen new cases, not run.
+
 ## 5.6.1, draft of 28 December 2026
 - **A step that fails.** Ricercar points to it only when it can show the case that breaks it, or the line that doesn't follow.
 - **Predictions.** What you expect and how sure you are, written before the answer, with the outcome after. The review gives counts and draws no conclusion.
