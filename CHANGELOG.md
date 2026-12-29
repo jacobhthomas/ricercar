@@ -2,6 +2,11 @@
 
 From 5.6.0, the first two numbers are the model Ricercar is written for, and the third counts changes. A big jump in the number is not a big jump in the skill.
 
+## 5.6.4 and 6.3.2, 29 December 2026
+- **Whether companies may train on what you type:** where to turn it off, what gets past the setting, and why nobody outside can check. The README has it, and Ricercar asks about the setting once, at first use.
+- It never vouches for a company, its own maker included.
+- One more case. Not run.
+
 ## 5.6.3 and 6.3.1, 29 December 2026
 Mostly from a second review, in another chat, which found six faults in 5.6.2 and 6.3.0 and fixed them.
 - **Runs that start together** no longer erase each other or share a number. A row lost while its run was going is put back.

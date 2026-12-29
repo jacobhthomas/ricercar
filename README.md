@@ -10,8 +10,8 @@ There are two editions, built from one source. They keep the same records, so yo
 
 | Edition | For | Folder |
 |---|---|---|
-| **5.6.3** | Claude Opus 5.6 | [`ricercar`](ricercar) |
-| **6.3.1** | GPT-6.3 Astra, in Codex | [`astra/ricercar`](astra/ricercar) |
+| **5.6.4** | Claude Opus 5.6 | [`ricercar`](ricercar) |
+| **6.3.2** | GPT-6.3 Astra, in Codex | [`astra/ricercar`](astra/ricercar) |
 
 The number is the model, then a count of changes. It isn't a sign of maturity. **There are no results yet from anyone using it.** The scripts have tests; the instructions haven't been run against [the cases](tests/cases.md). Treat it as a hypothesis. If it fails you, [say how](../../issues).
 
@@ -97,7 +97,21 @@ None of these tests this skill, its records, or years of research. [What rests o
 
 ## Your data
 
-Your records stay where you put them. But whatever you type, and any record your assistant reads, goes to the company that runs it, under its terms. Ricercar asks for the passage rather than the file, and reminds you to leave out other people's names and unpublished work. Keep the records out of any public repository. The library holds other people's work, so keep that private too.
+Your records stay where you put them. But whatever you type, and any record your assistant reads, goes to the company that runs it. So there are two questions.
+
+**May they train on it?** On a personal account, yes, unless you've turned it off. Checked 29 December 2026:
+
+| Account | Where to turn it off | What can still be used |
+|---|---|---|
+| Claude, including Claude Code | [Privacy settings](https://claude.ai/settings/data-privacy-controls) | Chats [flagged for safety review](https://www.anthropic.com/legal/privacy), and any you rate or report |
+| ChatGPT and Codex | Settings, Data controls, "Improve the model for everyone". Codex has a second setting, for its environments | The whole chat, [if you rate an answer](https://help.openai.com/en/articles/5722486) |
+| Business, school and API accounts at either | Off already | What you or your organization choose to share |
+
+**Would you know if they did?** No. You can't see into a training run, and your assistant can't either, so its word is worth nothing here. A setting is a promise. A business contract is a promise you can sue over. Neither is proof.
+
+The only certain answer is what never leaves your computer. Codex (`codex --oss`) and Claude Code (`ollama launch claude`) can both use a model that runs on it. Turn the network off while you work: with it on, both apps still tried to reach their makers in a test on 29 December, and we couldn't see what they would have sent. These models are weaker, and in Ollama any model with `cloud` in its name runs on Ollama's servers instead.
+
+So turn training off, look again now and then, don't rate chats about your own work, and don't type what you couldn't accept being used. Ricercar asks for the passage rather than the file, and reminds you to leave out other people's names and unpublished work. Keep the records out of any public repository. The library holds other people's work, so keep that private too.
 
 ## Contributing
 
