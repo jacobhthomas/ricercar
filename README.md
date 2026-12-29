@@ -1,6 +1,6 @@
 # Ricercar
 
-*To seek, and to seek again.*
+*To seek, and to seek again.* Please read [AI-DISCLOSURE.md](AI-DISCLOSURE.md).
 
 A skill for AI assistants, written for student researchers: people who value contributing to the field while also developing their own knowledge, practices, awareness, and intuition.
 
@@ -77,10 +77,6 @@ Your records stay where you put them. But whatever you type, and any record your
 ## Contributing
 
 Reports of failure are the most useful thing you can send. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## How AI was used
-
-See [AI-DISCLOSURE.md](AI-DISCLOSURE.md).
 
 ## Terms
 
