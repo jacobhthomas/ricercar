@@ -2,7 +2,7 @@
 
 Read when you can't find or reach the records, when chats or models share a piece of work, and before handing over.
 
-**The records carry the work.** Some chats share a memory, some don't, and nothing passes between Claude and ChatGPT or Codex by itself. Work the same way in all of them: read the records, do the work, write down what changed.
+**The records carry the work.** Some chats share a memory, some don't, and nothing passes between Claude and ChatGPT or Codex by itself.
 
 ## Starting
 1. **Find the records:** the place they gave, then `research-records/` here, then `~/research-records/`. If the app remembers a place, check that `index.md` is there. If you find none, ask once. Never start a second set without a yes.

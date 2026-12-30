@@ -131,6 +131,81 @@ class Library(Base):
                 library.newer(None, lib)
             self.assertIn(count, out.getvalue())
 
+    # Replies as the registries gave them on 29 December 2026, shortened.
+    RETRACTED = {"DOI": "10.1021/am300292v", "title": ["Flexible and Microporous Chitosan Hydrogel/Nano ZnO Composite Bandages for Wound Dressing: In Vitro and In Vivo Evaluation"], "subtitle": [],
+                 "updated-by": [{"DOI": "10.1021/acsami.9b11759", "type": "retraction", "label": "Retraction", "source": "retraction-watch", "updated": {"date-parts": [[2019, 7, 26]]}}],
+                 "author": [{"given": "P. T.", "family": "Sudheesh Kumar", "sequence": "first"}]}
+    FOLD = {"DOI": "10.1038/s41586-021-03819-2", "title": ["Highly accurate protein structure prediction with AlphaFold"], "author": [{"given": "John", "family": "Jumper"}]}
+    FIXED = {**FOLD, "DOI": "10.1073/pnas.2422633122", "title": ["Generative AI without guardrails can harm learning"], "author": [{"family": "Bastani"}],
+             "updated-by": [{"DOI": "10.1073/pnas.2518204122", "type": "correction", "updated": {"date-parts": [[2025, 8, 20]]}}]}
+    SHANNON = [{"DOI": "10.1109/9780470544242.ch1", "title": ["A Mathematical Theory of Communication"], "subtitle": None}, {"DOI": "10.4135/9781412959384.n229", "title": ["Mathematical Theory of Communication, The"], "author": [{"family": "Rogers"}]},
+               {"DOI": "10.1002/j.1538-7305.1948.tb01338.x", "title": ["A Mathematical Theory of Communication"], "author": [{"given": "C. E.", "family": "Shannon"}]}]
+
+    def raw(self, title, authors, last, doi=""):
+        return (f'<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"><GetRecord><record><metadata><arXivRaw xmlns="http://arxiv.org/OAI/arXivRaw/"><version version="v1"><date>Sun, 20 Oct 2019 16:57:52 GMT</date><size>1847kb</size></version>'
+                f'<version version="v2"><date>Thu, 16 Apr 2020 03:01:55 GMT</date>{last}</version><title>{title}</title><authors>{authors}</authors><comments>Withdrawn from ICSA 2026</comments><doi>{doi}</doi></arXivRaw></metadata></record></GetRecord></OAI-PMH>').encode()
+
+    def registries(self, url, pause=0):
+        none = (None, "no such number")
+        if "oaipmh" in url:
+            return {"1910.09022": (self.raw("Diverse Behavior Is What Game AI Needs: Generating Varied Styles", "Ruimin Shen, Yan Zheng", "<size>0kb</size><source_type>I</source_type>"), ""),
+                    "1706.03762": (self.raw("Attention Is All You Need", "Ashish Vaswani, Noam Shazeer", "<size>9kb</size><source_type>D</source_type>"), ""),
+                    "2001.00001": (self.raw("A preprint whose journal version was retracted", "P. T. Kumar", "<size>9kb</size>", "10.1021/am300292v"), "")}.get(
+                        url.rsplit(":", 1)[1], (b"<OAI-PMH xmlns='http://www.openarchives.org/OAI/2.0/'><error code='idDoesNotExist'>Nothing found</error></OAI-PMH>", ""))
+        if "works?" in url:
+            return json.dumps({"message": {"items": self.SHANNON}}).encode(), ""
+        for work in (self.RETRACTED, self.FOLD, self.FIXED):
+            if url.endswith(library.urllib.parse.quote(work["DOI"], safe="")):
+                return json.dumps({"message": work}).encode(), ""
+        return (None, "HTTP 503") if "crossref" in url and "busy" in url else none
+
+    def refs(self, name, text, ask=None):
+        (self.dir / name).write_text(text, encoding="utf-8"); out = io.StringIO()
+        with mock.patch.object(library, "ask", ask or self.registries), mock.patch.object(sys, "argv", ["library.py", "refs", str(self.dir / name)]), mock.patch("sys.stdout", out):
+            with self.assertRaises(SystemExit) as stop:
+                library.main()
+        return stop.exception.code, out.getvalue()
+
+    def test_references_in_bibtex(self):
+        code, said = self.refs("a.bib", """@article{fold, title = {Highly accurate protein structure prediction with {AlphaFold}}, doi = {10.1038/s41586-021-03819-2}, year=2021}
+@misc{vaswani, title={Attention Is All You Need}, eprint={1706.03762}, archivePrefix={arXiv}}
+@article{chitosan, title="Flexible and Microporous Chitosan Hydrogel/Nano {ZnO} Composite Bandages for Wound Dressing", doi="10.1021/am300292v"}
+@article{nowhere, title={A result nobody has seen}, doi={10.1038/s41586-099-99999-9}}
+@article{swapped, title={Deep residual learning for image recognition}, doi={10.1038/s41586-021-03819-2}}
+@misc{gone, title={Diverse Behavior Is What Game {AI} Needs}, url={https://arxiv.org/abs/1910.09022v6}}
+@misc{later, title={A preprint whose journal version was retracted}, eprint={2001.00001}}
+@article{bastani, title={Generative {AI} without guardrails can harm learning}, doi={10.1073/pnas.2422633122}}
+@article{shannon, title={A Mathematical Theory of Communication}, author={Shannon, C. E.}}
+@book{cover, title={Elements of Information Theory}, author={Cover, T. and Thomas, J.}}
+@article{late, title={Busy}, doi={10.1000/busy}}
+@comment{not a reference}
+""")
+        for want in ["chitosan: retracted 2019-07-26 10.1021/acsami.9b11759.", "nowhere: no registry has 10.1038/s41586-099-99999-9", "swapped: 10.1038/s41586-021-03819-2 is “Highly accurate", "gone: withdrawn 16 Apr 2020 arXiv.",
+                     "later: retracted 2019-07-26", "bastani: has a notice: correction 2025-08-20", "by Shannon, as 10.1002/j.1538-7305.1948.tb01338.x", "no number to look up: cover.", "late: couldn't be asked (HTTP 503)",
+                     "4 exist and have no retraction on record, 5 to look at, 1 not found by title, 1 not asked"]:
+            self.assertIn(want, said)
+        for quiet in ("fold:", "vaswani:", "comment"):                  # vaswani's comment says "Withdrawn from ICSA 2026"; the paper is still there
+            self.assertNotIn(quiet, said)
+        self.assertEqual(code, 1)
+
+    def test_references_without_titles(self):
+        code, said = self.refs("b.bbl", r"""\begin{thebibliography}{9}
+\bibitem{J} J.~Jumper {\it et al.}, Nature {\bf 596}, 583 (2021), \href{https://doi.org/10.1038/s41586-021-03819-2}{doi}.
+\bibitem{K} A.~Kitaev, Ann.\ Phys.\ {\bf 303}, 2 (2003), doi:10.1038/s41586-021-03819-2.
+\bibitem{V} A.~Vaswani, \eprint{1706.03762}.
+\end{thebibliography}""")
+        self.assertIn("K: 10.1038/s41586-021-03819-2 is “Highly accurate protein structure prediction with AlphaFold”, by Jumper. The line has neither", said)
+        self.assertIn("2 exist and have no retraction on record, 1 to look at", said); self.assertEqual(code, 1)
+
+    def test_references_without_network(self):
+        code, said = self.refs("c.md", "- Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762)\n- no reference here\n", lambda url, pause=0: (None, "no route"))
+        self.assertIn("couldn't be asked (no route), so it hasn't been checked", said); self.assertIn("0 exist", said); self.assertEqual(code, 1)
+
+    def test_numbers_in_text(self):
+        for text, want in [("doi:10.1000/part(2).", ("doi", "10.1000/part(2)")), ("(doi:10.1016/S0140-6736(26)00603-3).", ("doi", "10.1016/S0140-6736(26)00603-3")), ("https://doi.org/10.48550/arXiv.1706.03762v2", ("arxiv", "1706.03762")), ("see 10.1007/978-3-642\\_1.", ("doi", "10.1007/978-3-642_1")),
+                           ("arXiv:hep-th/9803131 [hep-th]", ("arxiv", "hep-th/9803131")), ("1234.56789 metres", None)]:
+            self.assertEqual(library.number_in(text), want, text)
+
     def test_plain_gzip_source(self):
         self.assertEqual(library.tex_from(gzip.compress(b"\\beta")), "\\beta")
         self.assertEqual(library.tex_from(b"%PDF-1.5"), "")

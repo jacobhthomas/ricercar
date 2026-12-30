@@ -1,5 +1,5 @@
 folder: ricercar
-version: 5.6.4
+version: 5.6.5
 model: Claude Opus 5.6
 call: /ricercar
 === model

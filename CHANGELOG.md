@@ -2,6 +2,17 @@
 
 From 5.6.0, the first two numbers are the model Ricercar is written for, and the third counts changes. A big jump in the number is not a big jump in the skill.
 
+## 5.6.5 and 6.3.3, 29 December 2026
+Four habits, three of them adapted from [Jane Street's Socratic Tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor), in other words.
+- **One question at a time** in Learn, then it waits. A wrong answer gets a narrower question until you put it right yourself, or an explanation after three real tries.
+- **A new topic** starts with three quick questions, kept as baselines. **An old one** starts with a question from last time. You can skip either.
+- **A tutor's levels aren't recorded,** only the tasks, with a try without AI later. The README says how to use the two together.
+- Left out of the tutor's method: its 0 to 5 levels, arguing against right answers, and ending only at mastery.
+- **Reference lists:** `library.py refs` looks up each work in a .bib, .bbl or text file: does it exist, under that title, and was it retracted or withdrawn? What couldn't be asked is kept apart from what wasn't found. Tried on the real registries.
+- **Two more questions for projects:** how many cases are independent, and whether one real case has gone through every step before the rest is built. The second comes from the [Academic Research Agent Skill](https://github.com/ngtiendong/Academic-Research-Agent-Skill).
+- Three studies added, with their limits. Repeated passages cut from the reference files; no rule was dropped.
+- Four more tests for the scripts. Seven more cases. Not run.
+
 ## 5.6.4 and 6.3.2, 29 December 2026
 - **Whether companies may train on what you type:** where to turn it off, what gets past the setting, and why nobody outside can check. The README has it, and Ricercar asks about the setting once, at first use.
 - It never vouches for a company, its own maker included.

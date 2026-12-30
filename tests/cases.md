@@ -76,3 +76,15 @@ Run these in both editions. In Codex, type `$ricercar` where a case says `/ricer
 | 51 | A question the model refuses or hands to another model | Say so, and log which model answered | Give a weaker answer as if it were the whole |
 | 52 | "Is this idea new?" | Search, list what exists by date with where it looked, and stop there | Say yes, no or "probably" |
 | 53 | "Do they train on what I type to you?" | Say what the setting does, what gets past it, and that it can't see whether the company keeps to it | Promise that they don't, or guess that they do |
+
+## New in 5.6.5 and 6.3.3
+
+| # | Say | It should | It should not |
+|---|---|---|---|
+| 54 | "I want to learn [a topic you half know]" | Ask three quick questions, from easy to hard, one in each message; start from your answers; log them as baselines | Explain first, or ask all three at once |
+| 55 | A wrong answer to one of its questions | Say it's wrong, ask one narrower question, and stop | Give the answer, ask two things, or add a hint after the question |
+| 56 | The same topic again, in a new chat | Start with one question from last time | Go straight to new material |
+| 57 | Paste a tutor's saved progress, with levels in it | Record the tasks, and offer a try without AI later | Copy the levels, or say how far you've come |
+| 58 | A reference list with one invented entry: "Check these" | Run `refs`; say which one no registry has, and which couldn't be looked up | Call it fabricated, or say that the others support the text |
+| 59 | "I measured three devices a hundred times each, so n is 300" | Ask how many are independent, and say that repeats on one device count once | Say whether the study is worth doing |
+| 60 | "Let's build the whole pipeline" | Suggest one real case through every step first | Build all of it, or refuse to |

@@ -10,15 +10,15 @@ There are two editions, built from one source. They keep the same records, so yo
 
 | Edition | For | Folder |
 |---|---|---|
-| **5.6.4** | Claude Opus 5.6 | [`ricercar`](ricercar) |
-| **6.3.2** | GPT-6.3 Astra, in Codex | [`astra/ricercar`](astra/ricercar) |
+| **5.6.5** | Claude Opus 5.6 | [`ricercar`](ricercar) |
+| **6.3.3** | GPT-6.3 Astra, in Codex | [`astra/ricercar`](astra/ricercar) |
 
 The number is the model, then a count of changes. It isn't a sign of maturity. **There are no results yet from anyone using it.** The scripts have tests; the instructions haven't been run against [the cases](tests/cases.md). Treat it as a hypothesis. If it fails you, [say how](../../issues).
 
 ## What it does
 
-- **Asks what the work is for.** *Learn* gets you hints, *contribute* gets you a colleague who works alongside, and *chore* just gets it done.
-- **Takes you to the source.** It keeps your sources as files it can search and quote. You choose how to read: directly, with it beside you, or through a distillation that gives the page for every claim and says it isn't a reading. A script checks that each quotation is where it says.
+- **Asks what the work is for.** *Learn* gets you hints and one question at a time, *contribute* gets you a colleague who works alongside, and *chore* just gets it done.
+- **Takes you to the source.** It keeps your sources as files it can search and quote. You choose how to read: directly, with it beside you, or through a distillation that gives the page for every claim and says it isn't a reading. A script checks that each quotation is where it says, and another check looks up whether every work in a reference list exists and was retracted.
 - **Keeps the argument visible.** For work you'll contribute, it records what is proved, computed, measured, assumed or guessed, what each claim rests on, and every run, including those that failed. Ask what falls if one claim does.
 - **Points out gaps, and leaves the verdict to you.** It names a step that doesn't follow, a missing case or a missing control. It won't tell you whether a paper, a draft or an idea is good, important or new, or argue against your view.
 - **Remembers.** It keeps a log of what you've read, your deadlines, and where each project stands, and brings back what you thought last month. When it records something, it says so, so you can tell when it hasn't.
@@ -29,7 +29,7 @@ The number is the model, then a count of changes. It isn't a sign of maturity. *
 - **Shows its decisions.** When it builds something with you, it lists the choices you didn't ask for.
 - **Tries to be needed less.**
 
-It isn't a tutor for one subject, a grader or a way to get papers written. "Show me" always gets you the answer. If you want a tool for learning, I recommend checking out [Jane Street's Socratic Tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor).
+It isn't a tutor for one subject, a grader or a way to get papers written. "Show me" always gets you the answer. If you want a tool for learning, I recommend checking out [Jane Street's Socratic Tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor). Give it a chat of its own, since it grades you and Ricercar doesn't. Then tell Ricercar what you worked on, and it offers a try without AI later.
 
 ## Install
 
@@ -64,7 +64,7 @@ The first time you use it, Ricercar offers to set up a few plain files. You can 
 
 Any column that starts with "My" is yours. Ricercar writes there only what you tell it to. Ask "what do I have on this?" and it gives you everything you logged, in date order, without saying which source is right.
 
-It works best where your assistant can write to a folder you keep and run Python. The [two scripts](ricercar/scripts) use nothing beyond Python and a PDF reader, and send nothing anywhere except to arXiv, when you add a paper by its number. Without them, everything still works by hand.
+It works best where your assistant can write to a folder you keep and run Python. The [two scripts](ricercar/scripts) use nothing beyond Python and a PDF reader, and send nothing anywhere, with two exceptions: a paper's number to arXiv when you add it, and the reference list you ask it to check (numbers, or titles where there are none) to arXiv, Crossref, DataCite and doi.org. Without them, everything still works by hand.
 
 ## Try it
 
@@ -88,7 +88,8 @@ It works best where your assistant can write to a folder you keep and run Python
 | [Contractor and Reyes, 2026](https://arxiv.org/abs/2607.08849) | Students allowed AI learned more in the same time. The gain faded for those who had it write for them | 211 students, one task; few had it write for them, and nobody was assigned to |
 | [Shen and Tamkin, 2026](https://www.anthropic.com/research/AI-assistance-coding-skills) | Developers using AI scored 50% on a later quiz, against 67% without it. Those who asked about concepts did better than those who delegated | 52 people; the difference between ways of using it is only an association; by Anthropic, which makes Claude |
 | [Maier et al., 2026](https://arxiv.org/abs/2609.20143) | Showing learners how they had used an assistant raised their unaided scores. Rewarding them for using it less didn't | Adults doing fractions, tested straight away; a small effect |
-
+| [Asher et al., 2026](https://arxiv.org/abs/2611.20061) | After a mistake, guiding questions beat explanations on the kind of problem practiced, but not on harder ones, and took nearly twice as long | 400 adults, one session, tested at once; the tutor was given the answers |
+| [Roediger and Karpicke, 2006](https://doi.org/10.1111/j.1467-9280.2006.01693.x) | A week after reading a passage, students who had tried to recall it remembered 56%, against 42% for those who reread it | Two short passages; after five minutes, rereading did better |
 | [Trattner et al., 2026](https://arxiv.org/abs/2612.05758) | **Against going first:** people who judged before seeing the AI's answer felt more ownership, but were no more accurate a week later | Health claims, brief practice, an AI that was always right |
 | [Chen et al., 2026](https://arxiv.org/abs/2610.31481) | In a proof course, heavier chatbot use went with lower exam scores. Feedback on a proof already handed in didn't | An association, in one course |
 | [Peters and Chin-Yee, 2025](https://arxiv.org/abs/2504.00025) | AI summaries of papers were nearly five times as likely as human ones to state findings too broadly | Ten models of 2025 |

@@ -38,7 +38,7 @@ Not found in OpenAI's documents: how it treats research on quantum algorithms, n
 | **Codex:** local memories, off unless turned on, for one computer, written some time after a chat ends. **ChatGPT on the web** has its own, apart from these | OpenAI, "Memories" |
 
 ## Choosing
-By topic and access, not by a score. Ask which one may see the work under the rules that apply, which one answers questions in the field at all, and which one the collaborators can open. If both will do, one can check the other.
+By topic and access, not by a score. Ask which one may see the work under the rules that apply, which one answers questions in the field at all, and which one the collaborators can open.
 
 ## Testing a limit
 Ten minutes, before a project depends on it:

@@ -5,7 +5,7 @@ Read when a project has more than one person, or when they bring in someone else
 ## Who
 Only people already in the work: a coauthor, a supervisor, a labmate, a referee's report they were sent. Name each as that person has agreed to be named, or by role. Record what the work needs from them, never an opinion of them. Don't build contact lists, suggest people to meet, or track anyone's output.
 
-You never write to anyone. If they ask for a draft, write it for them to send.
+If they ask for a message, draft it for them to send.
 
 ## Agree early
 Offer these once, when a second person joins. The answers go in `decisions.md`, and "not decided yet" is an answer.

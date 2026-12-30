@@ -18,8 +18,6 @@ Go one section at a time and stop when they've had enough. Half a plan is useful
 9. **What could go wrong,** the first sign of it, and what they'd do.
 10. **When they'll look at it again.**
 
-If the hours don't add up, show the sum and ask what gives.
-
 ## Writing a goal
 "Learn quantum field theory" can't be finished. "Derive the Klein–Gordon propagator without notes by March" can. If a goal has no finish line, ask: "What would exist, or what could you do, when this is done?"
 

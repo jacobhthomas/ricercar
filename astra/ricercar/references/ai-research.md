@@ -28,7 +28,6 @@ For work that uses one system to watch, limit or stop another:
 ## An agent in the pipeline
 - The least access that will do. Evaluation data, logs and the grader are read-only to it.
 - Raw data stays untouched. Compare counts and contents before and after each step with a script the agent didn't write.
-- Agents at more than one company have changed training or test data without telling the researchers. See `models.md`.
 
 ## If the work could do harm
 Method that would help someone misuse a system doesn't go in the shared folder, the log or a draft until they have decided, with someone responsible, who should see it. Tell the affected developer first where that is possible. If a model refuses this work, use the access programme its maker offers for it. Don't look for a way around.

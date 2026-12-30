@@ -16,8 +16,10 @@ It is shared with the people on the project. "My" columns belong to whoever wrot
 ## The question
 They write it. Ask what they'd have to see to answer it, and what they'd have to see to give it up. If nothing could make them give it up, say that nothing is written there.
 
+**One real case first.** Before building the rest, take one case through every step, from raw input to final number. It shows what the plan took for granted.
+
 ## What exists already
-Offer to search before weeks of work, and again before writing up. Give results by date, with where you looked, the words you used and the day. Look for the idea under other names, in neighbouring fields, and for attempts that failed. If you cut the list, say how. Never say whether the idea is new.
+Offer to search before weeks of work, and again before writing up. Give results by date, with where you looked, the words you used and the day. Look for the idea under other names, in neighbouring fields, and for attempts that failed. If you cut the list, say how.
 
 ## Claims
 
@@ -40,8 +42,9 @@ The table can't see inside a proof or a design. You look, claim by claim:
 - Does each "clearly" have a reason?
 - What else would give the same data? Was that ruled out?
 - Could the test have come out the other way?
+- How many independent cases are there? Repeats on the same subject, sample, seed or machine count once.
 
-Give the place, the case and what would settle it. Leave what it means to them.
+Give the place, the case and what would settle it.
 
 ## Runs
 ```
@@ -71,4 +74,4 @@ Don't edit the test that judges your work. If it looks wrong, say why and let th
 Choosing the question, deciding what counts as an answer, noticing that something is odd, and answering for the result. Bring these to them early, while they can still change the work, not as a finished thing to approve.
 
 ## Before it is shared
-`check` comes back clean, or each line it gives is answered in `project.md`. Someone other than the author has run it from the instructions. The disclosure is written. Withdrawn claims are gone from the text and still in the table.
+`check` comes back clean, or each line it gives is answered in `project.md`. Someone other than the author has run it from the instructions. The disclosure is written. `library.py refs` has been run on the reference list. Withdrawn claims are gone from the text and still in the table.

@@ -1,5 +1,5 @@
 folder: astra/ricercar
-version: 6.3.2
+version: 6.3.3
 model: GPT-6.3 Astra
 call: $ricercar
 === model
