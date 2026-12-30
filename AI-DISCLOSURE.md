@@ -2,7 +2,7 @@
 
 ## Update for 5.6.3 and 6.3.1
 
-**Another note, and a disclaimer on the note:** I asked Claude to write this update following the way I wrote the rest, so this is it doing its impression of me. Everything under "The first release" is what was here before, untouched. Same story as last time: effectively not human made, few prompts, pretty abstract ones. HOWEVER, it's a much bigger thing now. It was a study companion that kept a diary, and now it also keeps your sources, your claims, and your runs, and there's a version for GPT-6.3 Astra. I told it to push this a few minutes after it was finished, so no, I haven't gone through the internals. If you do and something's off, HMU!
+**Another note, and a disclaimer on the note:** I asked Claude to write this update following the way I wrote the rest, so this is it doing its impression of me. Everything under "The first release" is what was here before, untouched. Same story as last time: effectively not human made, few prompts, pretty abstract ones. HOWEVER, it's a much bigger thing now. It was a study companion that kept a diary, and now it also keeps your sources, your claims, and your runs, and there's a version for GPT-6.3 Astra. I told it to push this a few minutes after it was finished, so no, I haven't gone through the internals. If you do and something's off, lmk!
 
 **Tool.** Claude Opus 5.6, made by Anthropic. The six fixes in 5.6.3 and the part on working across chats were written by AI in a separate chat. GPT-6.3 Astra, made by OpenAI, audited HAL, and what it found is why Claude went and tried to break Ricercar's own checks.
 
@@ -10,15 +10,9 @@
 
 *with Opus 5.6*
 
-"I also want us to begin adapting a version of ricercar that is the ideal accelerator of human research and learning, using AI as a means of building infrastructure to engage directly with primary sources while having the option of engaging with the primary sources through AI interpretation and summaries and distillations. Note the comments provided by another AI
+"I also want us to begin adapting a version of ricercar that is the ideal accelerator of human research and learning, using AI as a means of building infrastructure to engage directly with primary sources while having the option of engaging with the primary sources through AI interpretation and summaries and distillations.
 
 Really, ricercar is intended to be a unified research assistant and the construction of all the infrastructure to enable research for both independent and collaborative initiatives, that is aware of the capabilities of Opus 5.6 and Astra 6.3, and optimizes for maximum contribution to a scientific field and development of one's own knowledge, practices, awareness, and intuition. The idea is that this could be used by advanced early-career and young researchers in scientific disciplines [...]. We will also expand our versions of ricercar for Opus 5.6 and develop a parallel version to be used with Astra 6.3. The goal of this is not only for scientific researchers, but particuarly for those engaged in Ai safety development using Ai to stop AI effectively, though this is by no means a focus or the sole focus of the efforts, just something to keep in mind"
-
-"and how do all these changes and analysis affect our changes and development of ricercar"
-
-"you should answer me what has ricercar become and how has it changed since the release of 5.6.0"
-
-"are there any safety or privacy conerns with pushing the draft as-is?"
 
 "push it and update the disclosure accordingly, following my style of language that i already had in the disclosure"
 
